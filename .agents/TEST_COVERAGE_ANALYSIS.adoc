@@ -36,3 +36,7 @@ _Derniere mise a jour_ : 2026-05-01
 | 3 | persistence | 23 nouveaux + 3 TestKit | 0 | 26 tests
 | 5 | persistence | 17 GenerateJdlTask + 7 DockerTask | 0 | ~50 tests
 |===
+
+== Session 015 (2026-11-30) — canal dual
+
+Tests de garde realignes le cas echeant (BOM platform 0.0.140, branche `central`) ; aucun test metier ajoute. Preuve = CI.

@@ -201,3 +201,7 @@ Gate lint dans l'image ; run 43497004304.
 Alignement EAGER (AGENT/PROMPT_REPRISE) : JitPack canal unique ;
 Central/Portal retirés. Zéro code. Rapport
 `.agents/sessions/013-eager-publication-jitpack-only.adoc`.
+
+== Session 015 (2026-11-30) — canal dual (Central + Portal)
+
+Publication Maven Central + Gradle Plugin Portal ; JitPack desactive (implementation conservee), defaut `central`. Rapports : `.agents/sessions/`.
