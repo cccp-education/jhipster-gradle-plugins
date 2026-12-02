@@ -52,3 +52,5 @@ les 4 commits. Zéro code de production modifié, zéro test local. Rapport
 `.agents/sessions/014-gbl-014-5-channel-rollout.adoc`.
 
 [2026-11-30] Session 015 — canal dual + defaut central. Defaut central + conventions 0.0.20 (legacy, SNAPSHOT non publie).
+
+[2026-12-01] Session 016 — Adoption convention CNV-19 (clôture) : pins `education.cccp.build.*` → `0.0.25`, configuration manuelle redondante supprimée (compatibilité/POM/repositories/testLogging selon le dépôt). `help` + ktlint VERTS ; CI du commit poussé. Rapport `jhipster-gradle-plugins/.agents/sessions/016-conventions-adoption.adoc`.
