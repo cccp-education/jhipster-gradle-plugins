@@ -57,9 +57,9 @@ gradlePlugin {
             displayName = "JHipster Assistant Plugin"
             description =
                 """
-                Assistance au code Kotlin JHipster via RAG pgvector et LLM multi-provider.
-                Conversation AsciiDoc persistée.
-                Documentation officielle indexée (JHipster, Kotlin, Gradle, Arrow).
+                Kotlin JHipster code assistance via RAG pgvector and a multi-provider LLM.
+                Persisted AsciiDoc conversation.
+                Indexed official documentation (JHipster, Kotlin, Gradle, Arrow).
                 """.trimIndent()
             tags =
                 listOf(

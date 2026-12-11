@@ -1,3 +1,4 @@
+import org.gradle.plugin.compatibility.compatibility
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 /**
@@ -15,6 +16,20 @@ plugins {
     id("maven-publish")
     id("com.gradle.plugin-publish")
     kotlin("jvm")
+}
+
+// Gradle Plugin Portal compatibility metadata (Plugin Publish 2.1+).
+// Declaring a feature as unsupported is the honest default; a consumer that
+// has proven a feature can override this in its own `gradlePlugin` block.
+gradlePlugin {
+    plugins.all {
+        compatibility {
+            features {
+                configurationCache.set(false)
+                isolatedProjects.set(false)
+            }
+        }
+    }
 }
 
 group = "education.cccp"
