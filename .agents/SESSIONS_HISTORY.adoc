@@ -56,11 +56,11 @@ les 4 commits. Zéro code de production modifié, zéro test local. Rapport
 [2026-12-01] Session 016 — Adoption convention CNV-19 (clôture) : pins `education.cccp.build.*` → `0.0.25`, configuration manuelle redondante supprimée (compatibilité/POM/repositories/testLogging selon le dépôt). `help` + ktlint VERTS ; CI du commit poussé. Rapport `jhipster-gradle-plugins/.agents/sessions/016-conventions-adoption.adoc`.
 
 
-text:::
+'''
 
 == Kotlin 2.5.0 alignment (2026-12-11)
 
 * Toml/forces `2.5.0`, conventions `0.0.28`, catalogue MEMPHIS `0.0.176`.
 * Compiles + CI du push. Rapports `.agents/sessions/KOTLIN_2_5_0_ALIGNMENT.adoc` et cadrage `GBL-016`.
 
-text:::
+'''
