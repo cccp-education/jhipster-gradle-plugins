@@ -1,7 +1,7 @@
 = PROMPT_REPRISE — jhipster-gradle-plugins
 :session: 017
 :date: 2026-12-11
-:etat: ✅ S-017 — assistant publié sur le Plugin Portal (0.1.1)
+:etat: Kotlin 2.5.0 aligné. ✅ S-017 — assistant publié sur le Plugin Portal (0.1.1)
 :epic_actif: aucun (publication/maintenance)
 :epic_suivant: rien de bloquant ; verifier la propagation Central au besoin.
 
@@ -27,3 +27,8 @@ Pins `education.cccp.build.*` → `0.0.25`, configuration manuelle redondante su
 
 * `com.gradle.plugin-publish` appliqué (sans version) ; `:assistant:publishPlugins` BUILD SUCCESSFUL (0.1.1).
 * Central inchangé. Rapport `.agents/sessions/017-plugin-portal-assistant.adoc`.
+
+== Kotlin 2.5.0 alignment (cross-borough)
+
+* Toml + conventions alignés `2.5.0` / `0.0.28` ; compiles + CI du push.
+* Cadrage kernel : `foundry/public/asciidoc-kernel-gradle/asciidoc-kernel-plugin/.agents/CADRAGE_EPIC_ASCIIDOC_KERNEL.adoc`.
