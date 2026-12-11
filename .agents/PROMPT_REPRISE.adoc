@@ -1,5 +1,5 @@
 = PROMPT_REPRISE — jhipster-gradle-plugins
-:session: 017
+:session: 18
 :date: 2026-12-11
 :etat: Kotlin 2.5.0 aligné. ✅ S-017 — assistant publié sur le Plugin Portal (0.1.1)
 :epic_actif: aucun (publication/maintenance)
