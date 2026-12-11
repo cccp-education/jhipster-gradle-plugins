@@ -1,0 +1,19 @@
+= Session 017 — jhipster — assistant publié sur le Gradle Plugin Portal
+
+:date: 2026-12-11
+:statut: ✅ CLÔTURÉE
+
+== Objet
+
+Rendre `education.cccp.jhipster.assistant` (`0.1.1`) publiable sur le **Gradle
+Plugin Portal** sous `cccp.education`.
+
+== Livré
+
+* `assistant/build.gradle.kts` : ajout de `id("com.gradle.plugin-publish")` (sans
+  version, déjà sur le classpath via `jhipster.gradle-plugin-conventions`).
+* `./gradlew :assistant:publishPlugins` **BUILD SUCCESSFUL** (`0.1.1` publié).
+
+== Note
+
+Maven Central inchangé. `assistant` était déjà en `0.1.1` (release, pas SNAPSHOT).

@@ -1,7 +1,7 @@
 = PROMPT_REPRISE — jhipster-gradle-plugins
-:session: 015
-:date: 2026-11-30
-:etat: OK — S-015 : canal dual (Maven Central + Gradle Plugin Portal), JitPack desactive, defaut `central`.
+:session: 017
+:date: 2026-12-11
+:etat: ✅ S-017 — assistant publié sur le Plugin Portal (0.1.1)
 :epic_actif: aucun (publication/maintenance)
 :epic_suivant: rien de bloquant ; verifier la propagation Central au besoin.
 
@@ -22,3 +22,8 @@
 == Session 016 — Adoption convention (clôture)
 
 Pins `education.cccp.build.*` → `0.0.25`, configuration manuelle redondante supprimée (compatibilité/POM/repositories/testLogging selon le dépôt). `help` + ktlint VERTS ; CI du commit poussé. Rapport `jhipster-gradle-plugins/.agents/sessions/016-conventions-adoption.adoc`.
+
+== Session 017 — assistant Plugin Portal
+
+* `com.gradle.plugin-publish` appliqué (sans version) ; `:assistant:publishPlugins` BUILD SUCCESSFUL (0.1.1).
+* Central inchangé. Rapport `.agents/sessions/017-plugin-portal-assistant.adoc`.
