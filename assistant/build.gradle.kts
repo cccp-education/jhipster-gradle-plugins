@@ -26,16 +26,14 @@ dependencies {
 
     // RAG
     implementation(libs.langchain4j.core)
-    implementation(libs.langchain4j.pgvector)
     implementation(libs.langchain4j.embeddings.minilm)
     implementation(libs.langchain4j.ollama)
     implementation(libs.langchain4j.gemini)
     implementation(libs.langchain4j.mistral)
 
-    // Infrastructure pgvector
+    // Infrastructure Docker
     implementation(libs.docker.java.core)
     implementation(libs.docker.java.httpclient5)
-    implementation(libs.postgresql.jdbc)
 
     testImplementation(libs.junit.jupiter)
     testImplementation(gradleTestKit())
