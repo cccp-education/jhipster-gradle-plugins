@@ -1,3 +1,10 @@
+= Archive des tâches complétées — Décembre 2026
+
+== Session 018 — 2026-12-20 — GBL-034 US-6 : assistant sans JDBC
+
+* `assistant` : `postgresql-jdbc` + `langchain4j-pgvector` retirés (SNAPSHOT).
+* `:assistant:compileKotlin` VERT (IP désactivé, baseline préexistante).
+* Zéro bump/publication.
 
 == Session 016 — 2026-12-01 — Adoption convention CNV-19
 

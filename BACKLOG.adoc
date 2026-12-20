@@ -1,6 +1,6 @@
 = BACKLOG — JHipster Gradle Plugins (Philly)
 :sectnums:
-:last_update: 2026-11-14 (Session 011 — CNV-17 JitPack canal unique)
+:last_update: 2026-12-20 (Session 018 — GBL-034 US-6 : assistant sans JDBC)
 
 '''
 
@@ -43,6 +43,14 @@ Shim conventions `0.0.17` (N0 `workspace-bom 0.0.136`) ; CI verte. Aucune
 publication JitPack dans cette passe (assistant SNAPSHOT/legacy) ; le canal
 historique des modules reste Maven Central. Rapport
 `.agents/sessions/011-cnv-17-jitpack-channel.adoc`.
+
+== Session 018 — GBL-034 US-6 (assistant sans JDBC)
+
+`assistant` (SNAPSHOT, placeholder) : `postgresql-jdbc` et `langchain4j-pgvector`
+retirés (inutilisés, tiraient le driver JDBC) ; `persistence` inchangé.
+`:assistant:compileKotlin` VERT avec `-Dorg.gradle.unsafe.isolated-projects=false`
+(baseline IP cassée préexistante). Zéro bump/publication. Rapport
+`.agents/sessions/018-gbl-034-us6-assistant-no-jdbc.adoc`.
 
 == Session 014 — GBL-014-5 (canal) + GBL-014-4 (shim) + GBL-013-10 (Node 26)
 

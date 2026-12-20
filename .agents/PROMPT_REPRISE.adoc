@@ -1,34 +1,35 @@
 = PROMPT_REPRISE — jhipster-gradle-plugins
-:session: 18
-:date: 2026-12-11
-:etat: Kotlin 2.5.0 aligné. ✅ S-017 — assistant publié sur le Plugin Portal (0.1.1)
-:epic_actif: aucun (publication/maintenance)
-:epic_suivant: rien de bloquant ; verifier la propagation Central au besoin.
+:session: 019
+:date: 2026-12-20
+:etat: ✅ S-018 — GBL-034 US-6 : `assistant` (placeholder SNAPSHOT) sans `postgresql-jdbc`/`langchain4j-pgvector` ; zéro publication.
+:epic_actif: aucun (maintenance) ; GBL-034 US-6 clos côté jhipster
+:epic_suivant: assistant EPIC 2/3/5 (RAG pgvector R2DBC, multi-provider, tests) ; dette build Isolated Projects.
 
-== Etat (S-015, 2026-11-30)
+== État (S-018)
 
-* Publication : **Maven Central + Gradle Plugin Portal**. JitPack abandonne comme
-  cible (implementation conservee mais **desactivee**).
-* Build : defaut de resolution `central` ; conventions `0.0.20` (Gradle 9.9.1) ;
-  BOM platform `0.0.140`.
-* Detail : Defaut central + conventions 0.0.20 (legacy, SNAPSHOT non publie).
+* `assistant` : retrait des dépendances JDBC/pgvector inutilisées (build +
+  catalogue local). `persistence` inchangé (lightweight, sans JDBC).
+* Assistant toujours **SNAPSHOT/placeholder** (24 lignes, aucun code JDBC) ;
+  aucune version bumpée, aucune publication.
+* Preuve : `:assistant:compileKotlin` VERT avec
+  `-Dorg.gradle.unsafe.isolated-projects=false` (baseline IP cassée
+  **préexistante** : `jhipster.gradle-plugin-conventions` accède à
+  `rootProject.layout`).
+* Rapport `.agents/sessions/018-gbl-034-us6-assistant-no-jdbc.adoc`.
+
+== Mission S-019 (à définir avec le pilote)
+
+1. **Assistant EPIC 2** — RAG pgvector (doc JHipster/Kotlin/Gradle/Arrow) en
+   **R2DBC** (`r2dbc-postgresql`/`RagVectorStore`, zéro JDBC).
+2. **Assistant EPIC 3** — multi-provider LLM (Ollama/Gemini/Mistral).
+3. **Assistant EPIC 5** — tests intégrés + Testcontainers.
+4. **Dette** : build local avec `org.gradle.unsafe.isolated-projects=true`
+   (conventions accèdent au `rootProject` depuis un sous-projet).
 
 == Rappels
 
-* Local = Build, Tests = CI (aucune suite lancee en local).
-* Rapport de session : `.agents/sessions/015-canal-dual-*.adoc`.
-* Gouvernance transverse : `AGENTS.adoc` (Publication canal dual, 2026-11-30).
-
-== Session 016 — Adoption convention (clôture)
-
-Pins `education.cccp.build.*` → `0.0.25`, configuration manuelle redondante supprimée (compatibilité/POM/repositories/testLogging selon le dépôt). `help` + ktlint VERTS ; CI du commit poussé. Rapport `jhipster-gradle-plugins/.agents/sessions/016-conventions-adoption.adoc`.
-
-== Session 017 — assistant Plugin Portal
-
-* `com.gradle.plugin-publish` appliqué (sans version) ; `:assistant:publishPlugins` BUILD SUCCESSFUL (0.1.1).
-* Central inchangé. Rapport `.agents/sessions/017-plugin-portal-assistant.adoc`.
-
-== Kotlin 2.5.0 alignment (cross-borough)
-
-* Toml + conventions alignés `2.5.0` / `0.0.28` ; compiles + CI du push.
-* Cadrage kernel : `foundry/public/asciidoc-kernel-gradle/asciidoc-kernel-plugin/.agents/CADRAGE_EPIC_ASCIIDOC_KERNEL.adoc`.
+* Local = Build, Tests = CI (aucune suite lancée en local).
+* Canal : propriété du build (`-Pchannel`, défaut `central`) ; un tag = un
+  commit ; jamais republier.
+* Aucun secret ; English only code/tests ; zéro Python.
+* Rapports : `.agents/sessions/NNN-*.adoc`.

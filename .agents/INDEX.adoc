@@ -2,6 +2,10 @@
 
 _Regles absolues_ : voir `AGENT.adoc` section "Regles Absolues"
 
+_Derniere mise a jour_ : 2026-12-20 (Session 018 — **GBL-034 US-6** : `assistant` sans `postgresql-jdbc`/`langchain4j-pgvector` (SNAPSHOT), `persistence` inchangé ; `:assistant:compileKotlin` VERT avec `-Dorg.gradle.unsafe.isolated-projects=false` (baseline IP cassée préexistante) ; zéro bump/publication. Rapport `.agents/sessions/018-gbl-034-us6-assistant-no-jdbc.adoc`)
+_Session en cours_ : 019 — assistant EPIC 2/3/5 (RAG pgvector R2DBC, multi-provider, tests) ; dette build Isolated Projects
+_Session terminee_ : 018 — GBL-034 US-6 (`assistant` sans JDBC)
+
 _Derniere mise a jour_ : 2026-11-15 (Session 014 — **GBL-014-5** canal conditionnel (`-Pchannel`, défaut `jitpack`), **GBL-014-4** shim `conventions-plugin 0.0.19`, **GBL-013-10** `checkout@v7` + `setup-gradle@v6` + `setup-java@v6` + image `cccp-ci-base@sha256:03ead378…` Node 26.13.1 ; CI `Lint` verte — `43660602652`, `43670884431`, `43683433141`, `43690089025`)
 _Session en cours_ : 015 — À définir (maintenance legacy)
 _Session terminee_ : 014 — GBL-014-5 / GBL-014-4 / GBL-013-10 (canal dual + Node LTS)

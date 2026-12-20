@@ -1,0 +1,48 @@
+= Session 018 — GBL-034 US-6 : `assistant` sans dépendance JDBC
+
+:date: 2026-12-20
+:epic: GBL-034 (R2DBC-ONLY) / GBL-026 (release integrity)
+:statut: ✅ TERMINÉE — zéro publication (assistant SNAPSHOT/placeholder)
+
+== Contexte
+
+Le BOM MEMPHIS ne déclare plus `postgresql-jdbc` (S-440). Le module `assistant`
+(placeholder SNAPSHOT de 24 lignes, aucun code JDBC) déclarait encore
+`libs.postgresql.jdbc` et `libs.langchain4j.pgvector` — deux dépendances
+inutilisées qui tiraient le driver JDBC dans le POM.
+
+== Livré
+
+* `assistant/build.gradle.kts` : retrait de `implementation(libs.postgresql.jdbc)`
+  et `implementation(libs.langchain4j.pgvector)` ; commentaire d’infrastructure
+  aligné.
+* `gradle/libs.versions.toml` : entrées `postgresql-jdbc` (version + library) et
+  `langchain4j-pgvector` retirées.
+* `persistence` inchangé (déjà lightweight, sans JDBC).
+* Aucun test modifié ; aucun code Kotlin modifié.
+
+== Preuves
+
+* `./gradlew :assistant:compileKotlin --no-configuration-cache
+  -Dorg.gradle.unsafe.isolated-projects=false` : **BUILD SUCCESSFUL**.
+* `./gradlew :persistence:compileKotlin` non requis (aucune modification) ;
+  boundary persistence préservée.
+* **Baseline locale Isolated Projects** : le build avec
+  `org.gradle.unsafe.isolated-projects=true` (valeur du `gradle.properties`)
+  échoue **avant** toute compilation — `jhipster.gradle-plugin-conventions`
+  accède à `rootProject.layout` depuis le sous-projet. Défaut **préexistant**,
+  hors périmètre US-6 ; documenté pour une session dédiée.
+
+== Surface et publication
+
+`assistant` est **SNAPSHOT**, non publié ; aucune version bumpée, aucune
+publication. Si l’assistant est implémenté, ses accès PostgreSQL repartiront de
+`r2dbc-postgresql`/`RagVectorStore` (GBL-034), pas de JDBC.
+
+== Prochaine session (019)
+
+* Assistant EPIC 2 — RAG pgvector (indexation doc JHipster/Kotlin/Gradle/Arrow)
+  en R2DBC.
+* Assistant EPIC 3 — multi-provider LLM (Ollama/Gemini/Mistral).
+* Assistant EPIC 5 — tests intégrés + Testcontainers.
+* Dette : build local Isolated Projects (conventions `rootProject.layout`).

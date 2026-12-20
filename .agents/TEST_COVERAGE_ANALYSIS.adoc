@@ -40,3 +40,9 @@ _Derniere mise a jour_ : 2026-05-01
 == Session 015 (2026-11-30) — canal dual
 
 Tests de garde realignes le cas echeant (BOM platform 0.0.140, branche `central`) ; aucun test metier ajoute. Preuve = CI.
+
+== Session 018 (2026-12-20) — GBL-034 US-6
+
+Aucun test ajouté/modifié : retrait de deux dépendances inutilisées
+(`postgresql-jdbc`, `langchain4j-pgvector`) dans `assistant`. Preuve =
+`compileKotlin` + compilation du module (baseline IP documentée).

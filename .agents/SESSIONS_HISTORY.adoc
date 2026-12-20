@@ -68,3 +68,11 @@ les 4 commits. Zéro code de production modifié, zéro test local. Rapport
 == Session 388 — maintenance transverse (2026-12-12)
 
 BUMP-KLG-3 : `langchain4j 1.22.0` / beta `1.22.0-beta32` ; Lint verte.
+
+== Session 018 — GBL-034 US-6 (2026-12-20)
+
+`assistant` (placeholder SNAPSHOT) : retrait de `postgresql-jdbc` et
+`langchain4j-pgvector` (inutilisés, tiraient le driver JDBC) du build et du
+catalogue local ; `persistence` inchangé. `:assistant:compileKotlin` VERT avec
+`-Dorg.gradle.unsafe.isolated-projects=false` (baseline IP cassée préexistante).
+Zéro bump/publication. Rapport `.agents/sessions/018-gbl-034-us6-assistant-no-jdbc.adoc`.

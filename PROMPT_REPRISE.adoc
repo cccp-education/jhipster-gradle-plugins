@@ -1,36 +1,23 @@
-= PROMPT_REPRISE.adoc — Session 014 TERMINÉE → 015
-:session: 015
-:date: 2026-11-15
-:etat: ✅ GBL-014-5 / GBL-014-4 / GBL-013-10 livrés, CI `Lint` verte — maintenance legacy.
+= PROMPT_REPRISE — jhipster-gradle-plugins (Philly)
+:session: 019
+:date: 2026-12-20
+:etat: ✅ S-018 — GBL-034 US-6 : `assistant` sans JDBC/pgvector (SNAPSHOT) ; zéro publication.
 
-_Session 014 (2026-11-15)_ : **canal dual + shim + Node LTS**. `settings.gradle.kts`
-conditionnel sur `-Pchannel` (défaut `jitpack`, JitPack + shim `useModule(...)`
-seulement en `jitpack`) ; `ci/run.sh` passe `-Pchannel`. Shim
-`conventions-plugin 0.0.19`. Actions `node24`-natives (`lint.yml`,
-`readme_truth.yml`) et image `cccp-ci-base@sha256:03ead378…` (Node 26.13.1).
-CI `Lint` verte sur les 4 commits. Rapport
-`.agents/sessions/014-gbl-014-5-channel-rollout.adoc`.
+Ce fichier est un **pointeur**. Document opératoire :
+**`.agents/PROMPT_REPRISE.adoc`** (mis à jour à chaque clôture).
 
-_Session 013 (2026-11-14)_ : **EAGER — JitPack canal unique** (documents
-alignés ; Central/Portal retirés). **Nuance GBL-014** : le canal est désormais
-une **propriété du build** (`-Pchannel=central|jitpack`, défaut `jitpack`) ;
-JitPack reste le seul canal servi aujourd'hui.
+== Résumé S-018
 
-== Prochaine session (015)
+* `assistant/build.gradle.kts` : `postgresql-jdbc` et `langchain4j-pgvector`
+  (inutilisés, tiraient le driver JDBC) retirés ; catalogue local nettoyé.
+* `persistence` inchangé (lightweight, sans JDBC).
+* Preuve : `:assistant:compileKotlin` VERT avec
+  `-Dorg.gradle.unsafe.isolated-projects=false` (baseline IP cassée
+  préexistante : `jhipster.gradle-plugin-conventions` → `rootProject.layout`).
+* Assistant SNAPSHOT, zéro bump, zéro publication.
+* Rapport `.agents/sessions/018-gbl-034-us6-assistant-no-jdbc.adoc`.
 
-Maintenance legacy, à définir :
-- Assistant EPIC 2 — RAG pgvector (indexation doc JHipster/Kotlin/Gradle/Arrow)
-- Assistant EPIC 3 — Multi-provider LLM (Ollama/Gemini/Mistral)
-- Assistant EPIC 5 — Tests intégrés + TestContainers
+== Prochaines priorités
 
-== Rappels
-
-- **persistence** : `education.cccp:jhipster-persistence:0.0.1` (historique
-  Central ; JitPack à tagger)
-- **assistant** : `education.cccp:jhipster-assistant:0.1.0` (historique
-  Central ; `SNAPSHOT`/legacy → pas de tag tant que non stabilisé)
-- Boundary : persistence = lightweight (pas de LangChain4j/Docker/pgvector)
-- Git autorisé (décision pilote 2026-09-17) — zéro secret commité
-- **Local = Build, Tests = CI** ; zéro Python ; English only code/tests
-- Canal = propriété du build (`-Pchannel`, défaut `jitpack`), jamais une
-  branche ; un tag = un commit ; jamais republier une version existante
+Assistant EPIC 2/3/5 (RAG pgvector **R2DBC**, multi-provider, tests) ; dette
+build Isolated Projects. Détail : `.agents/PROMPT_REPRISE.adoc`.
