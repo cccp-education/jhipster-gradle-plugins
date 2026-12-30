@@ -1,6 +1,6 @@
 = BACKLOG — JHipster Gradle Plugins (Philly)
 :sectnums:
-:last_update: 2026-12-20 (Session 018 — GBL-034 US-6 : assistant sans JDBC)
+:last_update: 2026-12-30 (Session 019 — CNV-25 : Central Portal / nmcp centralisé via workspace 0.0.61)
 
 '''
 
@@ -36,6 +36,21 @@
 == Prochain EPIC
 
 Aucun — borough liquidé. Tous les EPICs terminés.
+
+== Session 019 — CNV-25 : Central Portal / nmcp centralisé
+
+Settings plugin `education.cccp.build.workspace` `0.0.61` adopté dans
+`settings.gradle.kts` ; `com.gradleup.nmcp.settings` local, `globalProps` et
+`nmcpSettings` retirés. `education.cccp.build.lint` appliqué sans version dans
+`persistence`/`assistant` (0.0.61 hérité du classpath settings) ;
+`education.cccp.build.publishing` appliqué sur le projet racine uniquement pour
+exposer `verifyCentralPortalCentralized` (mono-repo : les settings sont à la
+racine). `buildSrc` inchangé. Gates : `verifyCentralPortalCentralized` →
+`CENTRAL PORTAL CENTRALIZATION OK`, `compileKotlin compileTestKotlin
+ktlintCheck` VERT (`-Dorg.gradle.unsafe.isolated-projects=false`). Zéro
+bump/publication. Reste CNV-19 : blocs `pom`/`signing`/`mavenCentral` inline
+des sous-projets. Rapport
+`.agents/sessions/019-cnv-25-central-portal-centralization.adoc`.
 
 == Session 011 — CNV-17 (JitPack canal unique)
 

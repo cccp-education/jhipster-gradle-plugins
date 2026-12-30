@@ -1,5 +1,12 @@
 = Archive des tâches complétées — Décembre 2026
 
+== Session 019 — 2026-12-30 — CNV-25 : Central Portal / nmcp centralisé
+
+* Settings plugin `education.cccp.build.workspace` `0.0.61` (`workspaceConventions` catalogue `0.0.279`).
+* Retrait nmcp local/`globalProps`/`nmcpSettings` ; lint sans version (0.0.61 hérité) ; publishing racine pour la garde.
+* `verifyCentralPortalCentralized` OK ; `compileKotlin compileTestKotlin ktlintCheck` VERT. CI `lint.yml` run `52856641244`.
+* Zéro bump/publication.
+
 == Session 018 — 2026-12-20 — GBL-034 US-6 : assistant sans JDBC
 
 * `assistant` : `postgresql-jdbc` + `langchain4j-pgvector` retirés (SNAPSHOT).

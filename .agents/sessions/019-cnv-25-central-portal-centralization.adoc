@@ -1,0 +1,86 @@
+= Session 019 — CNV-25 : Central Portal / nmcp centralisé via conventions 0.0.61
+
+:date: 2026-12-30
+:epic: CNV-25 (Central Portal / nmcp settings centralization) / GBL-012
+:statut: ✅ TERMINÉE — zéro publication, zéro bump, zéro tag
+
+== Mission
+
+Dernier reliquat CNV-25 (`jhipster-gradle-plugins`) : retirer la configuration
+locale `com.gradleup.nmcp.settings` / `globalProps` / `nmcpSettings` du
+`settings.gradle.kts` et adopter le settings plugin partagé
+`education.cccp.build.workspace` `0.0.61`, qui applique et configure nmcp
+(Central Portal) centralement.
+
+== Diagnostic
+
+* `buildSrc` local (`jhipster.gradle-plugin-conventions`) : indépendant du
+  settings plugin (build séparé) — non cassé par l'adoption.
+* Les sous-projets déclaraient `education.cccp.build.lint` `0.0.32` avec version.
+  Dès que le settings plugin `0.0.61` est appliqué, le runtime conventions est
+  déjà sur le classpath settings : une version explicite échoue
+  (« plugin already on the classpath with an unknown version »). Les ids sont
+  donc appliqués **sans version** et héritent de `0.0.61`.
+* `verifyCentralPortalCentralized` est enregistrée par la convention
+  `education.cccp.build.publishing`. En mono-repo, la garde audite le répertoire
+  du projet porteur : appliquée aux sous-projets (`assistant/`, `persistence/`),
+  elle échoue en « no settings file analyzed » (les settings sont à la racine).
+  Elle est donc appliquée sur le **projet racine uniquement** (où vit
+  `settings.gradle.kts`).
+* `org.gradle.unsafe.isolated-projects=true` (baseline locale cassée
+  préexistante : convention buildSrc → `rootProject.layout`) ; gates lancées avec
+  `-Dorg.gradle.unsafe.isolated-projects=false`.
+* Reliquats CNV-19 (hors périmètre CNV-25, conservés pour une session dédiée) :
+  `persistence/build.gradle.kts` et `assistant/build.gradle.kts` portent encore
+  `publishing { repositories { mavenCentral() } }`, un bloc `pom { … }` inline
+  et `signing { … }` inline. La publication ne fait pas partie de cette session.
+
+== Livré
+
+* `settings.gradle.kts` :
+  * retrait `id("com.gradleup.nmcp.settings") version "1.5.0"`, du bloc
+    `globalProps` et du bloc `nmcpSettings { centralPortal { … } }` ;
+  * retrait du bloc `dependencyResolutionManagement` et de la logique canal/JitPack
+    manuelle (désormais fournis par la convention) ;
+  * ajout `id("education.cccp.build.workspace") version "0.0.61"` et
+    `workspaceConventions { catalogVersion = "0.0.279" ;
+    jitpackCatalogVersion = "0.0.136" ; jitpackConventionsVersion = "0.0.19" ;
+    projectName = "jhipster-gradle-plugins" }`.
+* `build.gradle.kts` racine : application de `education.cccp.build.publishing`
+  (sans version) pour enregistrer `verifyCentralPortalCentralized`.
+* `persistence/build.gradle.kts` + `assistant/build.gradle.kts` :
+  `education.cccp.build.lint` sans version (0.0.61 hérité de la convention).
+* `buildSrc` inchangé. Aucun bump des plugins jhipster, aucun tag, aucune
+  publication.
+
+== Preuves (Local = Build, Tests = CI)
+
+* Grep settings : zéro `nmcpSettings` / `globalProps` /
+  `com.gradleup.nmcp.settings` / `ossrhUsername` / `ossrhPassword`.
+* `./gradlew verifyCentralPortalCentralized
+  -PverifyCentralPortalCentralized.enabled=true
+  -Dorg.gradle.unsafe.isolated-projects=false --no-daemon --console=plain`
+  → **BUILD SUCCESSFUL** —
+  `CENTRAL PORTAL CENTRALIZATION OK: 1 settings file(s) analyzed`.
+* `./gradlew compileKotlin compileTestKotlin ktlintCheck
+  -Dorg.gradle.unsafe.isolated-projects=false --no-daemon --console=plain`
+  → **BUILD SUCCESSFUL** (31 actionable tasks).
+* Aucun `test` / `check` / `build` / `publish*` local.
+
+== CI manuelle
+
+* `gh workflow run lint.yml --repo cccp-education/jhipster-gradle-plugins
+  --ref main -f note="S-019 CNV-25 nmcp centralized"`
+  → run **`52856641244`** (commit `901d64f`) — ✅ **success** (job
+  `Lint (ktlint)`).
+
+== Surface consommateur
+
+Non modifiée (non) — versions `persistence`/`assistant` inchangées ; aucun bump,
+aucune publication.
+
+== Prochaine session (020)
+
+Reste CNV-19 (purge des blocs `pom`/`signing`/`mavenCentral` inline des deux
+sous-projets au profit de `publishingConventions`) et assistant EPIC 2/3/5 ;
+dette build Isolated Projects (convention buildSrc → `rootProject.layout`).

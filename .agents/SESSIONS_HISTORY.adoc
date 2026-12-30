@@ -76,3 +76,17 @@ BUMP-KLG-3 : `langchain4j 1.22.0` / beta `1.22.0-beta32` ; Lint verte.
 catalogue local ; `persistence` inchangé. `:assistant:compileKotlin` VERT avec
 `-Dorg.gradle.unsafe.isolated-projects=false` (baseline IP cassée préexistante).
 Zéro bump/publication. Rapport `.agents/sessions/018-gbl-034-us6-assistant-no-jdbc.adoc`.
+
+== Session 019 — CNV-25 (2026-12-30)
+
+Central Portal / nmcp centralisé : `settings.gradle.kts` adopte
+`education.cccp.build.workspace` `0.0.61` (retrait du plugin nmcp local,
+`globalProps`, `nmcpSettings` et de la logique canal/JitPack manuelle) ;
+`education.cccp.build.lint` sans version dans `persistence`/`assistant` (0.0.61
+hérité du classpath settings) ; `education.cccp.build.publishing` sur le projet
+racine pour exposer `verifyCentralPortalCentralized`. `buildSrc` inchangé.
+Gates : `verifyCentralPortalCentralized` → `CENTRAL PORTAL CENTRALIZATION OK`,
+`compileKotlin compileTestKotlin ktlintCheck` VERT
+(`-Dorg.gradle.unsafe.isolated-projects=false`). CI `lint.yml` run
+`52856641244`. Zéro bump/publication. Rapport
+`.agents/sessions/019-cnv-25-central-portal-centralization.adoc`.

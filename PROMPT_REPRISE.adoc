@@ -1,23 +1,30 @@
 = PROMPT_REPRISE — jhipster-gradle-plugins (Philly)
-:session: 019
-:date: 2026-12-20
-:etat: ✅ S-018 — GBL-034 US-6 : `assistant` sans JDBC/pgvector (SNAPSHOT) ; zéro publication.
+:session: 020
+:date: 2026-12-30
+:etat: ✅ S-019 — CNV-25 : Central Portal / nmcp centralisé via workspace 0.0.61 ; zéro bump/publication.
 
 Ce fichier est un **pointeur**. Document opératoire :
 **`.agents/PROMPT_REPRISE.adoc`** (mis à jour à chaque clôture).
 
-== Résumé S-018
+== Résumé S-019
 
-* `assistant/build.gradle.kts` : `postgresql-jdbc` et `langchain4j-pgvector`
-  (inutilisés, tiraient le driver JDBC) retirés ; catalogue local nettoyé.
-* `persistence` inchangé (lightweight, sans JDBC).
-* Preuve : `:assistant:compileKotlin` VERT avec
-  `-Dorg.gradle.unsafe.isolated-projects=false` (baseline IP cassée
-  préexistante : `jhipster.gradle-plugin-conventions` → `rootProject.layout`).
-* Assistant SNAPSHOT, zéro bump, zéro publication.
-* Rapport `.agents/sessions/018-gbl-034-us6-assistant-no-jdbc.adoc`.
+* `settings.gradle.kts` : plugin local `com.gradleup.nmcp.settings`,
+  `globalProps` et `nmcpSettings` retirés ; `education.cccp.build.workspace`
+  `0.0.61` adopté (`workspaceConventions` catalogue `0.0.279`, JitPack
+  `0.0.136`/`0.0.19`, `projectName`).
+* `persistence`/`assistant` : `education.cccp.build.lint` sans version (0.0.61
+  hérité du classpath settings) ; `buildSrc` inchangé.
+* `build.gradle.kts` racine : `education.cccp.build.publishing` pour exposer
+  `verifyCentralPortalCentralized` (garde sur les settings racine du mono-repo).
+* Preuves : `verifyCentralPortalCentralized` →
+  `CENTRAL PORTAL CENTRALIZATION OK` ; `compileKotlin compileTestKotlin
+  ktlintCheck` VERT (`-Dorg.gradle.unsafe.isolated-projects=false`). CI
+  `lint.yml` run `52856641244`.
+* Zéro bump, zéro publication. Rapport
+  `.agents/sessions/019-cnv-25-central-portal-centralization.adoc`.
 
 == Prochaines priorités
 
+CNV-19 (purge `pom`/`signing`/`mavenCentral` inline des sous-projets) ;
 Assistant EPIC 2/3/5 (RAG pgvector **R2DBC**, multi-provider, tests) ; dette
 build Isolated Projects. Détail : `.agents/PROMPT_REPRISE.adoc`.
